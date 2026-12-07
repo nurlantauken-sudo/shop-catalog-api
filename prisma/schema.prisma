@@ -1,0 +1,38 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model categories {
+  id       Int        @id @default(autoincrement())
+  name     String     @db.VarChar(100)
+  products products[]
+}
+
+model products {
+  id              Int         @id @default(autoincrement())
+  name            String      @db.VarChar(150)
+  price           Int
+  description     String?
+  characteristics Json       @default("{}")
+  stockQuantity   Int         @default(0) @map("stock_quantity")
+  category_id     Int?
+  categories      categories? @relation(fields: [category_id], references: [id], onDelete: SetNull, onUpdate: Cascade)
+
+  @@index([category_id])
+}
+
+model User {
+  id           Int    @id @default(autoincrement())
+  name         String
+  email        String @unique
+  passwordHash String @map("password_hash")
+  role         String @default("user")
+
+  @@map("users")
+}
+
