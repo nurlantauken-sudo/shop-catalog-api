@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internet Shop</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main>
+        <h1>Internet Shop</h1>
+        <nav>
+            <a href="#/catalog">Каталог</a>
+            <a id="login-link" href="#/login">Войти</a>
+            <a id="profile-link" href="#/profile" hidden>Профиль</a>
+            <a id="admin-link" href="#/admin" hidden>Панель admin</a>
+            <label class="theme-control" for="theme-select">
+                Тема
+                <select id="theme-select" aria-label="Цветовая тема">
+                    <option value="soft">Мягкая</option>
+                    <option value="light">Светлая</option>
+                    <option value="dark">Тёмная</option>
+                </select>
+            </label>
+        </nav>
+
+        <section id="catalog-section">
+            <h2>Каталог товаров</h2>
+            <p id="catalog-status"></p>
+            <div id="products-list"></div>
+        </section>
+
+        <section id="guest-section" hidden>
+            <h2>Вход</h2>
+            <form id="login-form">
+                <input id="email" type="email" placeholder="Email" required>
+                <input id="password" type="password" placeholder="Пароль" required>
+                <button id="login-button" type="submit">Войти</button>
+            </form>
+            <p id="login-error"></p>
+        </section>
+
+        <section id="profile-section" hidden>
+            <h2>Профиль</h2>
+            <p id="profile-name"></p>
+            <button id="orders-button" type="button">Мои заказы</button>
+            <button id="logout-button" type="button">Выйти</button>
+            <p id="orders-status"></p>
+            <div id="orders-list"></div>
+        </section>
+
+        <section id="admin-section" hidden>
+            <h2>Панель администратора</h2>
+            <p>Создавайте категории и товары, меняйте цены и удаляйте позиции.</p>
+
+            <form id="admin-category-form" class="admin-category-form">
+                <h3>Новая категория</h3>
+                <label for="admin-category-name">Название категории</label>
+                <input id="admin-category-name" type="text" maxlength="100" required>
+                <button type="submit">Добавить категорию</button>
+            </form>
+
+            <form id="admin-product-form" class="admin-product-form">
+                <h3>Новый товар</h3>
+                <label for="admin-product-category">Категория</label>
+                <select id="admin-product-category" required></select>
+                <label for="admin-product-name">Название товара</label>
+                <input id="admin-product-name" type="text" maxlength="150" required>
+                <label for="admin-product-price">Цена, ₸</label>
+                <input id="admin-product-price" type="number" min="0" step="1" required>
+                <label for="admin-product-stock">Количество на складе</label>
+                <input id="admin-product-stock" type="number" min="0" step="1" value="1" required>
+                <label for="admin-product-description">Описание</label>
+                <textarea id="admin-product-description" rows="3"></textarea>
+                <button type="submit">Добавить товар</button>
+            </form>
+
+            <p id="admin-status" role="status" aria-live="polite"></p>
+            <div id="admin-products"></div>
+        </section>
+    </main>
+    <script type="module" src="app.js"></script>
+</body>
+</html>
